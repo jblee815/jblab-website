@@ -160,6 +160,7 @@ document.getElementById('alumni').innerHTML=A.map(([en,ko,deg,yr,now,url])=>`<di
 /* ---------- publications ---------- */
 // [type, year, title, authors, venue, url, note]
 const D=[
+['paper',2026,'PAF15 regulates the dynamics of PCNA on the DNA','Daehyung Kim, Keunsang Yang, A. Gonzalez-Magaña, A.L. Chanu, Gayun Bu, M. Tehseen, C. Jeong, J.-H. Jeon, S.M. Hamdan, A. De Biasio*, F.J. Blanco*, Jong-Bong Lee*','Protein Science 36, e70905','https://doi.org/10.1002/pro.70905'],
 ['paper',2026,'smDeepFLUOR: single-molecule deep learning fluorescence classification','Jinseob Lee, Byungju Kim, Gayun Bu, M. Tehseen, V.-S. Raducanu, S.M. Hamdan, Jong-Bong Lee*','Nature Communications 17, 7810','https://www.nature.com/articles/s41467-026-74716-3'],
 ['paper',2026,'Single-trajectory Bayesian modeling reveals multi-state diffusion of the MSH sliding clamp','S. Park#, Inho Yang#, Jinseob Lee, S. Kim, J. Martin-Lopez, R. Fishel, Jong-Bong Lee*, J.-H. Jeon*','npj Systems Biology and Applications 12, 98','https://www.nature.com/articles/s41540-026-00715-1'],
 ['paper',2026,'Tau condensation on DNA mediates microtubule attachment suggesting a mitotic role for centromere-localized tau','C. Park#, J. Jung#, Y. Hong#, H. Yoo, Keunsang Yang, J. Shin, M. Kim, C. Lim, A. Jeong, S. Hong, J.Y. Baek, S.-H. Rah, C. Lee-Eom, M. Seo, Y. Kim, J.-H. Jeon, Jong-Bong Lee, D.S. Hwang*, M.J. Shon*','Nature Communications 17, 1128','https://www.nature.com/articles/s41467-025-67888-x'],
@@ -227,20 +228,20 @@ const D=[
 ];
 // [index in D, area class, area label, one-line significance]
 const SEL=[
- [0,'tech','Techniques','A 3D convolutional network reads the emission patterns of single fluorophores to classify molecular states, including interactions of unlabeled proteins.'],
- [5,'tech','Techniques','A surface-minimized 3D scaffold suppresses nonspecific binding and reaches sub-picomolar detection in single-molecule immunoassays.'],
- [12,'cell','Cellular Dynamics','Proposes how close-ended tunneling nanotubes form: twisted double filopodial bridges turn into nanotubes under torsional and shearing stress.'],
- [15,'dna','DNA Mismatch Repair','Single-molecule analysis of the MLH1 linker domain distinguishes pathogenic missense variants found in Lynch syndrome.'],
- [16,'cell','Cellular Dynamics','The nonsense-mediated decay factor UPF1 is shown to promote aggresome formation.'],
- [17,'dna','DNA Mismatch Repair','MutL sliding clamps coordinate E. coli mismatch repair without the need for an exonuclease.'],
- [20,'tech','Techniques','DNA suspended on 3D quartz posts creates its own light sheet for high-throughput single-molecule imaging.'],
- [28,'dna','DNA Mismatch Repair','Shows MutS and MutL loading as cascading sliding clamps that control diffusion on DNA to switch on mismatch repair.'],
- [31,'dna','DNA Mismatch Repair','Real-time imaging shows how strand excision is dynamically controlled during human mismatch repair.'],
- [36,'dna','DNA Replication','Real-time view of how a sliding clamp is loaded onto DNA.'],
- [40,'cell','Translation','Poly(A) RNA and Paip2 act as allosteric regulators that change the conformation of poly(A)-binding protein.'],
- [43,'tech','Techniques','Polarization-controlled photoswitching resolves the dipole directions of single molecules below the diffraction limit.'],
- [46,'dna','DNA Mismatch Repair','smFRET reveals that MutS switches between two distinct clamp states during mismatch repair.'],
- [52,'dna','DNA Replication','DNA primase pauses the replication fork, acting as a molecular brake on leading-strand synthesis.']
+ [1,'tech','Techniques','A 3D convolutional network reads the emission patterns of single fluorophores to classify molecular states, including interactions of unlabeled proteins.'],
+ [6,'tech','Techniques','A surface-minimized 3D scaffold suppresses nonspecific binding and reaches sub-picomolar detection in single-molecule immunoassays.'],
+ [13,'cell','Cellular Dynamics','Proposes how close-ended tunneling nanotubes form: twisted double filopodial bridges turn into nanotubes under torsional and shearing stress.'],
+ [16,'dna','DNA Mismatch Repair','Single-molecule analysis of the MLH1 linker domain distinguishes pathogenic missense variants found in Lynch syndrome.'],
+ [17,'cell','Cellular Dynamics','The nonsense-mediated decay factor UPF1 is shown to promote aggresome formation.'],
+ [18,'dna','DNA Mismatch Repair','MutL sliding clamps coordinate E. coli mismatch repair without the need for an exonuclease.'],
+ [21,'tech','Techniques','DNA suspended on 3D quartz posts creates its own light sheet for high-throughput single-molecule imaging.'],
+ [29,'dna','DNA Mismatch Repair','Shows MutS and MutL loading as cascading sliding clamps that control diffusion on DNA to switch on mismatch repair.'],
+ [32,'dna','DNA Mismatch Repair','Real-time imaging shows how strand excision is dynamically controlled during human mismatch repair.'],
+ [37,'dna','DNA Replication','Real-time view of how a sliding clamp is loaded onto DNA.'],
+ [41,'cell','Translation','Poly(A) RNA and Paip2 act as allosteric regulators that change the conformation of poly(A)-binding protein.'],
+ [44,'tech','Techniques','Polarization-controlled photoswitching resolves the dipole directions of single molecules below the diffraction limit.'],
+ [47,'dna','DNA Mismatch Repair','smFRET reveals that MutS switches between two distinct clamp states during mismatch repair.'],
+ [53,'dna','DNA Replication','DNA primase pauses the replication fork, acting as a molecular brake on leading-strand synthesis.']
 ];
 const jname=v=>v.split(/ \d| \(/)[0];
 document.getElementById('selected').innerHTML=SEL.map(([i,c,l,w])=>{const d=D[i];return `<li class="sel"><div class="jn">${esc(jname(d[4]))}<small>${d[1]} · ${esc(d[4].slice(jname(d[4]).length).trim())}</small></div><div class="body"><span class="area ${c}">${l}</span><a class="t" href="${d[5]}">${esc(d[2])}</a><p class="why">${esc(w)}</p><div class="au">${auth(d[3])}</div></div></li>`}).join('');
