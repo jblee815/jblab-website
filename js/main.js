@@ -114,7 +114,10 @@ const LAB=['Jong-Bong Lee','Byungju Kim','Minsun Choi','Songmi Oh','Philsang Yu'
  'Jong-Hyun Park','Jonghyun Park','Seung Hwan Lee','Sung-Sil Lee','Seongsil Lee','Won-Ki Cho','Soo-Ran Kim','Sooran Kim','Dong-Wook Kim','Daekil In','Jungsic Oh','Cherlhyun Jeong','C. Jeong'];
 // a name matches with or without its hyphen/space and with an en dash, e.g. Jong–Bong Lee, Won Ki Cho
 const labRe=new RegExp('(?<![\\w-])('+[...new Set(LAB.map(n=>n.split(/[- ]/)).map(p=>p.slice(0,-1).join('[-– ]?')+' '+p[p.length-1]))].sort((a,b)=>b.length-a.length).join('|')+')([*#]{0,2})(?![\\w-])','gi');
-function auth(a){return esc(a).replace(labRe,'<strong>$1$2</strong>')}
+// members listed only for part of their time: [regex for the name, first year they are NOT bolded]
+// Cherlhyun Jeong left the lab before 2015; later papers are collaborations
+const LEFT=[[/^(?:Cherlhyun|C\.)\s?Jeong$/i,2015]];
+function auth(a,yr){return esc(a).replace(labRe,(m,name,mark)=>LEFT.some(([re,y])=>yr>=y&&re.test(name.replace(/\s+/g,' ')))?m:`<strong>${name}${mark}</strong>`)}
 function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function showTopics(g){
   document.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-selected',b.dataset.g===g));
@@ -244,7 +247,7 @@ const SEL=[
  [53,'dna','DNA Replication','DNA primase pauses the replication fork, acting as a molecular brake on leading-strand synthesis.']
 ];
 const jname=v=>v.split(/ \d| \(/)[0];
-document.getElementById('selected').innerHTML=SEL.map(([i,c,l,w])=>{const d=D[i];return `<li class="sel"><div class="jn">${esc(jname(d[4]))}<small>${d[1]} · ${esc(d[4].slice(jname(d[4]).length).trim())}</small></div><div class="body"><span class="area ${c}">${l}</span><a class="t" href="${d[5]}">${esc(d[2])}</a><p class="why">${esc(w)}</p><div class="au">${auth(d[3])}</div></div></li>`}).join('');
+document.getElementById('selected').innerHTML=SEL.map(([i,c,l,w])=>{const d=D[i];return `<li class="sel"><div class="jn">${esc(jname(d[4]))}<small>${d[1]} · ${esc(d[4].slice(jname(d[4]).length).trim())}</small></div><div class="body"><span class="area ${c}">${l}</span><a class="t" href="${d[5]}">${esc(d[2])}</a><p class="why">${esc(w)}</p><div class="au">${auth(d[3],d[1])}</div></div></li>`}).join('');
 let filt='all',q='';
 const list=document.getElementById('pub-list'),cnt=document.getElementById('pub-count');
 function render(){
@@ -253,7 +256,7 @@ function render(){
   cnt.textContent=rows.length+' of '+D.length;
   if(!rows.length){list.innerHTML='<p class="empty">No publications match that search. Try an author surname or a journal name.</p>';return;}
   const by={};rows.forEach(d=>(by[d[1]]=by[d[1]]||[]).push(d));
-  list.innerHTML=Object.keys(by).sort((a,b)=>b-a).map(y=>`<div class="year"><h3>${y}</h3><ol>${by[y].map(d=>`<li class="pub"><a class="t" href="${d[5]}">${esc(d[2])}</a>${d[0]==='pre'?'<span class="badge pre">preprint</span>':''}${d[6]?`<span class="badge note">${esc(d[6])}</span>`:''}<div class="au">${auth(d[3])}</div><div class="jr"><i>${esc(d[4])}</i> (${d[1]})</div></li>`).join('')}</ol></div>`).join('');
+  list.innerHTML=Object.keys(by).sort((a,b)=>b-a).map(y=>`<div class="year"><h3>${y}</h3><ol>${by[y].map(d=>`<li class="pub"><a class="t" href="${d[5]}">${esc(d[2])}</a>${d[0]==='pre'?'<span class="badge pre">preprint</span>':''}${d[6]?`<span class="badge note">${esc(d[6])}</span>`:''}<div class="au">${auth(d[3],d[1])}</div><div class="jr"><i>${esc(d[4])}</i> (${d[1]})</div></li>`).join('')}</ol></div>`).join('');
 }
 document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{filt=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-selected',x===b));render();}));
 document.getElementById('pub-search').addEventListener('input',e=>{q=e.target.value;render();});
