@@ -163,7 +163,7 @@ document.getElementById('alumni').innerHTML=A.map(([en,ko,deg,yr,now,url])=>`<di
 /* ---------- publications ---------- */
 // [type, year, title, authors, venue, url, note]
 const D=[
-['paper',2026,'PAF15 regulates the dynamics of PCNA on the DNA','Daehyung Kim, Keunsang Yang, A. Gonzalez-Magaña, A.L. Chanu, Gayun Bu, M. Tehseen, C. Jeong, J.-H. Jeon, S.M. Hamdan, A. De Biasio*, F.J. Blanco*, Jong-Bong Lee*','Protein Science 36, e70905','https://doi.org/10.1002/pro.70905'],
+['paper',2026,'PAF15 regulates the dynamics of PCNA on the DNA','Daehyung Kim#, Keunsang Yang#, A. Gonzalez-Magaña, A.L. Chanu, Gayun Bu, M. Tehseen, C. Jeong, J.-H. Jeon, S.M. Hamdan, A. De Biasio*, F.J. Blanco*, Jong-Bong Lee*','Protein Science 36, e70905','https://doi.org/10.1002/pro.70905'],
 ['paper',2026,'smDeepFLUOR: single-molecule deep learning fluorescence classification','Jinseob Lee, Byungju Kim, Gayun Bu, M. Tehseen, V.-S. Raducanu, S.M. Hamdan, Jong-Bong Lee*','Nature Communications 17, 7810','https://www.nature.com/articles/s41467-026-74716-3'],
 ['paper',2026,'Single-trajectory Bayesian modeling reveals multi-state diffusion of the MSH sliding clamp','S. Park#, Inho Yang#, Jinseob Lee, S. Kim, J. Martin-Lopez, R. Fishel, Jong-Bong Lee*, J.-H. Jeon*','npj Systems Biology and Applications 12, 98','https://www.nature.com/articles/s41540-026-00715-1'],
 ['paper',2026,'Tau condensation on DNA mediates microtubule attachment suggesting a mitotic role for centromere-localized tau','C. Park#, J. Jung#, Y. Hong#, H. Yoo, Keunsang Yang, J. Shin, M. Kim, C. Lim, A. Jeong, S. Hong, J.Y. Baek, S.-H. Rah, C. Lee-Eom, M. Seo, Y. Kim, J.-H. Jeon, Jong-Bong Lee, D.S. Hwang*, M.J. Shon*','Nature Communications 17, 1128','https://www.nature.com/articles/s41467-025-67888-x'],
