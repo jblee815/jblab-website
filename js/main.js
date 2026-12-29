@@ -147,7 +147,7 @@ const S=[
  ['Keunsang Yang','양근상','Ph.D. candidate, IBIO','yangks95@postech.ac.kr','B.S. Biotechnology, Konkuk Univ. (2018)'],
  ['GyeongHo Kang','강경호','Ph.D. candidate, Physics','ghkang@postech.ac.kr','B.S. Physics, GIST (2021)']];
 const PHOTO={'Byungju Kim':'bjkim','Minsun Choi':'mschoi','Songmi Oh':'smoh','Philsang Yu':'psyu','ManSeong Yoon':'msyoon','Keunsang Yang':'ksyang','GyeongHo Kang':'ghkang'};
-const card=p=>`<div class="person">${PHOTO[p[0]]?`<div class="avatar photo"><img src="img/people/${PHOTO[p[0]]}.webp" alt="${p[0]}" width="320" height="320" loading="lazy"></div>`:`<div class="avatar" aria-hidden="true">${init(p[0])}</div>`}<div><b>${p[0]} ${p[1]?`<span class="ko">(${p[1]})</span>`:''}</b><div class="deg">${p[2]}</div><div class="deg">${p[4]}</div><div class="mail">${p[3]}</div></div></div>`;
+const card=p=>`<div class="person">${PHOTO[p[0]]?`<div class="avatar photo"><img src="img/people/${PHOTO[p[0]]}.webp" alt="${p[0]}" width="320" height="320" loading="lazy"></div>`:`<div class="avatar" aria-hidden="true">${init(p[0])}</div>`}<div><b>${p[0]} ${p[1]?`<span class="ko">(${p[1]})</span>`:''}</b><div class="deg">${p[2]}</div><div class="mail">${p[3]}</div>${p[4]?`<details class="edu"><summary aria-label="Education, ${p[0]}">Education</summary>${p[4].split(" · ").map(d=>`<div class="deg">${d}</div>`).join("")}</details>`:""}</div></div>`;
 document.getElementById('postdocs').innerHTML=P.map(card).join('');
 // graduate students in order of the year they received their B.S. (earliest first)
 const bsYear=p=>+((p[4].match(/\((\d{4})\)/)||[])[1]||9999);
